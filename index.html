@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b46">
+<meta name="color-scheme" content="light dark">
+<title>Notas Ilha</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=2">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+</head>
+<body>
+<div id="boot" class="boot"><div class="spin"></div><p id="bootMsg">Carregando…</p></div>
+
+<!-- LOGIN -->
+<main id="loginView" class="view login hidden">
+  <div class="login-card">
+    <div class="app-ico">NF</div>
+    <h1>Notas Ilha</h1>
+    <p class="muted">Lance as notas fiscais direto no Orçamento de Bebidas.</p>
+    <form id="loginForm">
+      <label>E-mail<input id="lEmail" type="email" inputmode="email" autocomplete="username" required></label>
+      <label>Senha<input id="lPass" type="password" autocomplete="current-password" required></label>
+      <p id="lErr" class="err hidden"></p>
+      <button class="btn primary big" id="lBtn" type="submit">Entrar</button>
+    </form>
+  </div>
+</main>
+
+<!-- INÍCIO -->
+<main id="homeView" class="view hidden">
+  <header class="top">
+    <div><h1>Notas</h1><p id="who" class="muted"></p></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="syncBtn" aria-label="Atualizar" title="Atualizar">⟳</button>
+      <button class="icon-btn txt" id="logoutBtn" aria-label="Sair da conta">Sair</button>
+    </div>
+  </header>
+  <div id="pendingBar" class="pending hidden"></div>
+  <section class="summary">
+    <div><span>Vencem em <b id="sumName"></b></span><strong id="sumMonth">R$ 0,00</strong><small id="sumMonthN"></small></div>
+    <div><span>Total em aberto</span><strong id="sumOpen">R$ 0,00</strong><small id="sumOpenN"></small></div>
+  </section>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Buscar fornecedor ou NF" autocomplete="off">
+    <div class="chips" id="filters">
+      <button class="chip on" data-f="all">Todas</button>
+      <button class="chip" data-f="open">Em aberto</button>
+      <button class="chip" data-f="late">Vencidas</button>
+      <button class="chip" data-f="paid">Pagas</button>
+    </div>
+  </div>
+  <ul id="list" class="list"></ul>
+  <button id="more" class="btn ghost hidden">Ver mais notas</button>
+  <button id="fab" class="fab" aria-label="Lançar nota">＋ Lançar nota</button>
+</main>
+
+<!-- FORMULÁRIO -->
+<section id="sheetForm" class="sheet hidden" aria-modal="true" role="dialog">
+  <header class="sheet-top"><button class="icon-btn" id="formClose" aria-label="Voltar">←</button><h2 id="formTitle">Nova nota</h2></header>
+  <form id="form" autocomplete="off" novalidate>
+    <div class="sheet-body">
+      <input type="hidden" id="fId">
+      <label>Fornecedor
+        <input id="fSupplier" list="supList" placeholder="Digite ou escolha abaixo" autocapitalize="characters" required>
+      </label>
+      <datalist id="supList"></datalist>
+      <div class="chips scroll" id="recentSup"></div>
+      <div class="row2">
+        <label>Número da NF<input id="fInvoice" inputmode="numeric" placeholder="Ex.: 12345"></label>
+        <label>Valor (R$)<input id="fAmount" inputmode="decimal" placeholder="0,00" required></label>
+      </div>
+      <div class="field"><span class="lbl">Categoria</span><div class="cat-grid" id="fCats"></div></div>
+      <div class="row2">
+        <label>Data da compra<input type="date" id="fPurchase" required></label>
+        <label>Vencimento<input type="date" id="fDue" required></label>
+      </div>
+      <div class="chips scroll" id="dueChips"></div>
+      <div class="field"><span class="lbl">Situação</span>
+        <div class="seg" id="fStatus"><button type="button" data-s="EM ABERTO" class="on">Em aberto</button><button type="button" data-s="PAGO">Pago</button></div>
+      </div>
+      <p id="dupWarn" class="warn hidden"></p>
+      <p id="formErr" class="err hidden"></p>
+    </div>
+    <footer class="sheet-foot">
+      <button type="button" class="btn ghost" id="btnAnother">Salvar e lançar outra</button>
+      <button type="submit" class="btn primary" id="btnSave">Salvar nota</button>
+    </footer>
+  </form>
+</section>
+
+<!-- DETALHE -->
+<section id="sheetDetail" class="sheet low hidden" role="dialog" aria-modal="true">
+  <div class="detail">
+    <div class="grab"></div>
+    <h2 id="dSupplier"></h2>
+    <p class="muted" id="dMeta"></p>
+    <div class="dval" id="dAmount"></div>
+    <dl id="dInfo"></dl>
+    <div class="dactions">
+      <button class="btn primary" id="dPay"></button>
+      <button class="btn ghost" id="dEdit">Editar</button>
+      <button class="btn danger" id="dDel">Excluir</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="app.js?v=1"></script>
+</body>
+</html>

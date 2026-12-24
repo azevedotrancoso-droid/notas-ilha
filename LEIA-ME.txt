@@ -1,0 +1,19 @@
+NOTAS ILHA — lançamento de notas fiscais pelo celular (Android)
+
+O QUE É
+Site separado, feito só para o celular Android. Usa o MESMO login e o MESMO banco do Orçamento de Bebidas:
+a nota lançada aqui aparece na hora no Dashboard, em Lançamentos e nos Relatórios do sistema principal.
+
+COMO COLOCAR NO AR (GitHub Pages)
+1. No GitHub, crie um repositório novo (ex.: notas-ilha).
+2. Envie TODOS os arquivos desta pasta para a raiz do repositório (index.html precisa ficar solto na raiz).
+3. Settings > Pages > Source: "Deploy from a branch" > branch main > pasta /(root) > Save.
+4. Espere 1 a 2 minutos e abra o endereço que o GitHub mostrar (https://SEU-USUARIO.github.io/notas-ilha/).
+
+COMO INSTALAR NO ANDROID
+Abra o endereço no Chrome do celular > menu (3 pontinhos) > "Instalar app" (ou "Adicionar à tela inicial").
+Entre com o mesmo e-mail e senha do Orçamento de Bebidas.
+
+SEM SINAL
+Se a internet cair na hora de lançar, a nota fica guardada no aparelho e é enviada sozinha quando o sinal voltar.
+Editar, marcar como paga e excluir precisam de internet.
