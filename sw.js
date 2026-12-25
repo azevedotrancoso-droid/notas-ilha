@@ -1,6 +1,6 @@
 /* Notas Ilha — service worker: abre o app mesmo sem sinal (arquivos em cache); dados sempre da internet. */
-const CACHE = 'notas-ilha-v2';
-const SHELL = ['./', './index.html', './app.js?v=1', './style.css?v=2', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+const CACHE = 'notas-ilha-v3';
+const SHELL = ['./', './index.html', './app.js?v=1', './style.css?v=3', './manifest.webmanifest', './icone-192.png', './icone-512.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => fetch(u, {cache: 'reload'}).then(r => r.ok && c.put(u, r)).catch(() => {})))).then(() => self.skipWaiting()));
